@@ -2,10 +2,7 @@ package Day2
 
 import (
 	"AOC2026/Utils"
-	"cmp"
 	"fmt"
-	"slices"
-	"strconv"
 )
 
 const day = 2
@@ -56,21 +53,19 @@ func Part2(submit bool) {
 		}
 		lines, err = Utils.ReadFileLines(fmt.Sprintf("Day%v/input.txt", day))
 	}
-	freq := make(map[int]int)
-	for _, line := range lines {
-		elem, _ := strconv.Atoi(line)
-		freq[elem] += 1
+	freq := make(map[int32]int)
+	for _, char := range lines[0] {
+		freq[char] += 1
 	}
-	arr := make([][2]int, 0, len(freq))
-	for k, v := range freq {
-		arr = append(arr, [2]int{k, v})
-	}
-	slices.SortFunc(arr, func(a, b [2]int) int {
-		return cmp.Compare(a[1], b[1])
-	})
-	ans := 1
-	for i := range 3 {
-		ans = ans * arr[i][0]
+	colors := "rvbgyo"
+	ans, odd := 0, 0
+	for _, color := range colors {
+		if freq[color] == 0 {
+			odd += 1
+			continue
+		}
+		ans += freq[color]*6 - odd
+		odd = 1
 	}
 	fmt.Println(Utils.Yellow + fmt.Sprintf("Answers this part: %v. Let's submit this problem.", ans) + Utils.Reset)
 	if submit {

@@ -5,5 +5,5 @@ import (
 )
 
 func main() {
-	Day2.Part1(true)
+	Day2.Part2(true)
 }
