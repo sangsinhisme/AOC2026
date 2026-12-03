@@ -46,6 +46,21 @@ func Part1(submit bool) {
 	}
 }
 
+func solvePart2(trees map[[2]int]bool, n, m, currI, currJ int) int {
+	squares := 0
+	for i := range currI + 1 {
+		for j := currJ + 1; j < m; j++ {
+			if trees[[2]int{i, j}] {
+				x, y := i-currI, j-currJ
+				if trees[[2]int{currI + y, currJ - x}] && trees[[2]int{currI + x + y, currJ - x + y}] {
+					squares += 1
+				}
+			}
+		}
+	}
+	return squares
+}
+
 func Part2(submit bool) {
 	lines, err := Utils.ReadFileLines(fmt.Sprintf("Day%v/sample.txt", day))
 	if submit {
@@ -56,19 +71,23 @@ func Part2(submit bool) {
 		}
 		lines, err = Utils.ReadFileLines(fmt.Sprintf("Day%v/input.txt", day))
 	}
-	freq := make(map[int32]int)
-	for _, char := range lines[0] {
-		freq[char] += 1
-	}
-	colors := "rvbgyo"
-	ans, odd := 0, 0
-	for _, color := range colors {
-		if freq[color] == 0 {
-			odd += 1
-			continue
+	n, m := len(lines), len(lines[0])
+	trees := make(map[[2]int]bool)
+	for i, line := range lines {
+		for j, char := range line {
+			if char == '#' {
+				trees[[2]int{i, j}] = true
+			}
 		}
-		ans += freq[color]*6 - odd
-		odd = 1
+	}
+	ans := 0
+	for i := range n {
+		for j := range m {
+			if !trees[[2]int{i, j}] {
+				continue
+			}
+			ans += solvePart2(trees, n, m, i, j)
+		}
 	}
 	fmt.Println(Utils.Yellow + fmt.Sprintf("Answers this part: %v. Let's submit this problem.", ans) + Utils.Reset)
 	if submit {
