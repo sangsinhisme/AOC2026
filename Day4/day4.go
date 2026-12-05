@@ -110,6 +110,24 @@ func Part1(submit bool) {
 	}
 }
 
+func goodBarcode(barcode string, n int) bool {
+	codePattern := make([]rune, n)
+	for i, char := range barcode {
+		if char == '?' {
+			continue
+		}
+		if codePattern[i%n] != 0 {
+			if codePattern[i%n] != char {
+				return false
+			}
+		}
+		if codePattern[i%n] == 0 {
+			codePattern[i%n] = char
+		}
+	}
+	return true
+}
+
 func Part2(submit bool) {
 	lines, err := Utils.ReadFileLines(fmt.Sprintf("Day%v/sample.txt", day))
 	if submit {
@@ -120,7 +138,18 @@ func Part2(submit bool) {
 		}
 		lines, err = Utils.ReadFileLines(fmt.Sprintf("Day%v/input.txt", day))
 	}
-	ans := len(lines)
+	ans := 0
+	barcode := ""
+	for _, line := range lines {
+		barcode = barcode + line
+	}
+	for i := range len(barcode) {
+		if goodBarcode(barcode, i+1) {
+			fmt.Printf("Found %s with length %d\n", barcode, i+1)
+			ans = i + 1
+			break
+		}
+	}
 	fmt.Println(Utils.Yellow + fmt.Sprintf("Answers this part: %v. Let's submit this problem.", ans) + Utils.Reset)
 	if submit {
 		Utils.Submit(day, 2, ans)
