@@ -1,9 +1,9 @@
 package main
 
 import (
-	"AOC2026/Day5"
+	"AOC2026/Day6"
 )
 
 func main() {
-	Day5.Part2(true)
+	Day6.Part1(true)
 }

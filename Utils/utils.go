@@ -217,3 +217,14 @@ func If[T any](cond bool, a, b T) T {
 	}
 	return b
 }
+
+func AddEdge(g map[int]map[int]bool, a, b int) {
+	if g[a] == nil {
+		g[a] = make(map[int]bool)
+	}
+	if g[b] == nil {
+		g[b] = make(map[int]bool)
+	}
+	g[a][b] = true
+	g[b][a] = true
+}
